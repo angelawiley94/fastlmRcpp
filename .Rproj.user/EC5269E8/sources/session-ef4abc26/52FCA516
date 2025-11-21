@@ -1,0 +1,28 @@
+{
+    "id": "52FCA516",
+    "path": "~/Documents/Documents - Angela’s MacBook Pro/Classes/BIOSTAT 625 Computing with Big Data/fastlmRcpp/vignettes/fastlmRcpp-intro.Rmd",
+    "project_path": "vignettes/fastlmRcpp-intro.Rmd",
+    "type": "r_markdown",
+    "hash": "3369643825",
+    "contents": "",
+    "dirty": false,
+    "created": 1763616558044.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "tempName": "Untitled1",
+        "chunk_output_type": "inline",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "63,0",
+        "scrollLine": "0"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1763692646,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1763692646930,
+    "read_only": false,
+    "read_only_alternatives": []
+}

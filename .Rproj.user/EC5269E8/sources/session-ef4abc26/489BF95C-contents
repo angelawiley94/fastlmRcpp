@@ -1,0 +1,6 @@
+useDynLib(fastlmRcpp, .registration=TRUE)
+importFrom(Rcpp, evalCpp)
+importFrom(stats, model.frame, model.response, model.matrix, rnorm)
+export(fastlm)
+export(simulate_lm)
+export(predict.fastlm)

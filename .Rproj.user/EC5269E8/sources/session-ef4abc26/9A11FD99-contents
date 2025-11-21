@@ -1,0 +1,20 @@
+Package: fastlmRcpp
+Type: Package
+Title: Fast Linear Regression via Rcpp
+Version: 0.1.0
+Author: Angela Wiley
+Maintainer: Angela Wiley <amwiley@umich.edu>
+Description: Fast linear regression implemented with a C++ backend using Rcpp.
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.3.3
+LinkingTo: Rcpp
+Imports:
+    Rcpp,
+    stats
+Suggests:
+    testthat (>= 3.0.0),
+    rmarkdown,
+    knitr,
+    bench
+VignetteBuilder: knitr

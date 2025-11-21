@@ -1,0 +1,42 @@
+## ----setup, include=FALSE-----------------------------------------------------
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+library(fastlmRcpp)
+library(stats)
+library(bench)
+
+## ----simulate-----------------------------------------------------------------
+# Simulate data for a linear regression
+set.seed(123)
+sim <- simulate_lm(n = 200, beta = c(1, 2, -3), sigma = 1)
+
+str(sim$data)
+
+## ----fit-models---------------------------------------------------------------
+# Fit models using fastlm() and base R's lm()
+fit_fast <- fastlm(y ~ x1 + x2, data = sim$data)
+fit_lm   <- lm(y ~ x1 + x2, data = sim$data)
+
+# Show estimated coefficients
+coef(fit_fast)
+coef(fit_lm)
+
+## ----correctness--------------------------------------------------------------
+# Check that the coefficient estimates are (numerically) equal
+all.equal(
+  unname(coef(fit_fast)),
+  unname(coef(fit_lm)),
+  tolerance = 1e-6
+)
+
+## ----benchmark, message=FALSE, warning=FALSE----------------------------------
+# Compare computational efficiency of fastlm() vs lm()
+bench::mark(
+  fastlm = fastlm(y ~ x1 + x2, data = sim$data),
+  lm     = lm(y ~ x1 + x2, data = sim$data),
+  check  = FALSE
+)
+

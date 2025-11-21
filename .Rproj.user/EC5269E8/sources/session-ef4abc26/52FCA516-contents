@@ -1,0 +1,67 @@
+---
+title: "fastlmRcpp: Fast Linear Regression via Rcpp"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{fastlmRcpp: Fast Linear Regression via Rcpp}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+# Introduction
+
+This vignette demonstrates how to use `fastlmRcpp` for fast linear regression
+and compares its results and performance to base R’s `lm()` function.
+
+We will:
+
+- Simulate linear regression data  
+- Fit models using `fastlm()` and `lm()`  
+- Check **correctness** with `all.equal()`  
+- Benchmark **speed** using `bench::mark()`  
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+library(fastlmRcpp)
+library(stats)
+library(bench)
+```
+
+```{r}
+# 1. Simulate data for a linear regression
+set.seed(123)
+sim <- simulate_lm(n = 200, beta = c(1, 2, -3), sigma = 1)
+
+str(sim$data)
+
+# 2. Fit models using fastlm() and base R's lm()
+fit_fast <- fastlm(y ~ x1 + x2, data = sim$data)
+fit_lm   <- lm(y ~ x1 + x2, data = sim$data)
+
+# Show estimated coefficients
+coef(fit_fast)
+coef(fit_lm)
+
+# 3. Correctness check: are the coefficient estimates numerically equal?
+all.equal(
+  unname(coef(fit_fast)),
+  unname(coef(fit_lm)),
+  tolerance = 1e-6
+)
+
+# 4. Benchmark performance: fastlm() vs lm()
+bench::mark(
+  fastlm = fastlm(y ~ x1 + x2, data = sim$data),
+  lm     = lm(y ~ x1 + x2, data = sim$data),
+  check  = FALSE
+)
+```
+
+Conclusion
+
+In this vignette, we showed that fastlmRcpp produces coefficient estimates
+equivalent to base R’s lm(), while providing improved computational
+performance via an Rcpp-backed C++ implementation.
